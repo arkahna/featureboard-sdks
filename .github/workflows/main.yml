@@ -35,6 +35,12 @@ jobs:
           nuget-api-key: ${{ secrets.NUGET_API_KEY }}
           nuget-version: '5.x'
 
+      # The test project targets net7.0, which ubuntu-latest no longer ships
+      - name: Install .NET 7
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 7.0.x
+
       - uses: pnpm/action-setup@v2
         name: Install pnpm
         with:

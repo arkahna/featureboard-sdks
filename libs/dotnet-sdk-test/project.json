@@ -21,8 +21,10 @@
             }
         },
         "test": {
-            "executor": "@nx-dotnet/core:test",
-            "options": {}
+            "executor": "nx:run-commands",
+            "options": {
+                "command": "dotnet test libs/dotnet-sdk-test/FeatureBoard.DotnetSdk.Test.csproj"
+            }
         },
         "lint": {
             "executor": "@nx-dotnet/core:format"
